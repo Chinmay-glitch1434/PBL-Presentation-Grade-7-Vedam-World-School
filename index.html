@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PBL Exhibit | Geographical Diversity of India</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0d1117;
+      color:#f5f5f5;
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:8px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:#3b82f6;
+      border-radius:10px;
+    }
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      z-index:1000;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.45);
+      backdrop-filter:blur(10px);
+    }
+
+    nav h2{
+      font-size:1.4rem;
+      color:#fff;
+      font-weight:600;
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#ddd;
+      transition:0.3s;
+      font-size:0.95rem;
+    }
+
+    nav ul li a:hover{
+      color:#60a5fa;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:0 10%;
+      background:
+      linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.75)),
+      url('group_photo.jpg') center/cover no-repeat;
+    }
+
+    .hero-content h1{
+      font-size:4rem;
+      margin-bottom:20px;
+      font-weight:700;
+    }
+
+    .hero-content p{
+      color:#d1d5db;
+      font-size:1.1rem;
+      line-height:1.8;
+      max-width:850px;
+      margin:auto;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:35px;
+      padding:14px 34px;
+      border-radius:40px;
+      background:#3b82f6;
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    .btn:hover{
+      background:#2563eb;
+      transform:translateY(-3px);
+    }
+
+    section{
+      padding:110px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.7rem;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#9ca3af;
+      max-width:700px;
+      margin:auto;
+      line-height:1.7;
+    }
+
+    .glass{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      border-radius:20px;
+      padding:35px;
+      transition:0.4s;
+    }
+
+    .glass:hover{
+      transform:translateY(-8px);
+      border-color:#3b82f6;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .lecture-card h3{
+      margin-bottom:15px;
+      color:#60a5fa;
+    }
+
+    .lecture-card p{
+      color:#d1d5db;
+      line-height:1.8;
+      font-size:0.95rem;
+    }
+
+    iframe{
+      width:100%;
+      height:260px;
+      border:none;
+      border-radius:15px;
+      margin-top:20px;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery img,
+    .gallery video{
+      width:100%;
+      border-radius:18px;
+      object-fit:cover;
+      transition:0.4s;
+      border:2px solid transparent;
+    }
+
+    .gallery img:hover,
+    .gallery video:hover{
+      transform:scale(1.03);
+      border-color:#3b82f6;
+    }
+
+    .quote{
+      font-size:1.4rem;
+      text-align:center;
+      margin-top:30px;
+      color:#93c5fd;
+      font-style:italic;
+    }
+
+    footer{
+      text-align:center;
+      padding:40px;
+      background:#020617;
+      color:#9ca3af;
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-content h1{
+        font-size:2.5rem;
+      }
+
+      .hero-content p{
+        font-size:1rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+<nav>
+
+  <div style="display:flex;flex-direction:column;">
+    <h2>PBL EXHIBIT</h2>
+
+    <span style="
+      font-size:0.75rem;
+      color:#93c5fd;
+      margin-top:2px;
+      letter-spacing:1px;
+    ">
+      Developed by Chinmay, Aashman, Vaibhav
+    </span>
+  </div>
+
+    <ul>
+      <li><a href="#citation">Citation</a></li>
+      <li><a href="#pbl">PBL</a></li>
+      <li><a href="#lectures">Lectures</a></li>
+      <li><a href="#scientist">Scientist</a></li>
+      <li><a href="#fieldtrip">Field Trip</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#thanks">Thanks</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <h1>Geographical Diversity of India</h1>
+
+      <p>
+        Exploring the traditions, cultures, landscapes, scientific understanding,
+        and collaborative learning experiences through Project Based Learning.
+      </p>
+
+      <a href="#pbl" class="btn">Explore Our Journey</a>
+    </div>
+
+  </section>
+
+  <!-- SECTION 1 -->
+
+<section id="citation">
+
+    <div class="section-title">
+      <h2>Citation & References</h2>
+      <p>
+        Acknowledging all the resources, guest lectures, scientific institutions,
+        books, articles, media content and collaborative contributions used
+        throughout the PBL journey.
+      </p>
+    </div>
+
+    <div class="glass">
+      <p style="line-height:2;color:#d1d5db;">
+
+        • Guest lecture presentations and state culture references.<br>
+        • Scientific information from educational journals and museum resources.<br>
+        • Fossil and palaeoscience references from Birbal Sahni Institute.<br>
+        • Climate awareness and sustainability research materials.<br>
+        • Class photographs and media documented during PBL activities.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- SECTION 2 -->
+
+  <section id="pbl">
+
+    <div class="section-title">
+      <h2>Introduction to PBL</h2>
+
+      <p>
+        Understanding how Project Based Learning builds curiosity,
+        teamwork, communication, inquiry, research and lifelong learning.
+      </p>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="glass">
+        <h3 style="margin-bottom:15px;color:#60a5fa;">What is PBL?</h3>
+
+        <p style="line-height:1.9;color:#d1d5db;">
+          Project Based Learning (PBL) is an interactive learning method where
+          students explore real-world topics through inquiry, collaboration,
+          research and presentation. It encourages deeper understanding instead
+          of memorization and helps students apply knowledge practically.
+        </p>
+      </div>
+
+      <div class="glass">
+        <h3 style="margin-bottom:15px;color:#60a5fa;">Why is PBL Important?</h3>
+
+        <p style="line-height:1.9;color:#d1d5db;">
+          PBL develops communication, creativity, teamwork, leadership,
+          research ability and confidence. It transforms students into active
+          learners who can solve problems, think critically and become
+          independent thinkers.
+        </p>
+      </div>
+
+      <div class="glass">
+        <h3 style="margin-bottom:15px;color:#60a5fa;">Skills Learnt Through PBL</h3>
+
+        <p style="line-height:1.9;color:#d1d5db;">
+          Collaboration, presentation skills, research methodology, time
+          management, public speaking, scientific thinking and digital literacy
+          are some of the valuable skills developed through PBL.
+        </p>
+      </div>
+
+      <div class="glass">
+        <h3 style="margin-bottom:15px;color:#60a5fa;">Our PBL Topic</h3>
+
+        <p style="line-height:1.9;color:#d1d5db;">
+          Our topic “Geographical Diversity of India” explores how India’s
+          landscapes, climate, traditions, festivals and cultures differ across
+          regions while still remaining united through shared heritage and
+          values.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SECTION 3 -->
+
+  <section id="lectures">
+
+    <div class="section-title">
+      <h2>Guest Lectures on Indian Diversity</h2>
+
+      <p>
+        Learning directly from speakers representing different states,
+        traditions, festivals and cultural identities of India.
+      </p>
+    </div>
+
+    <div class="grid-3">
+
+      <!-- CARD -->
+
+      <div class="glass lecture-card">
+        <h3>Assam</h3>
+        <p>
+          Understanding the rich traditions of Assam including Bihu festival,
+          tea culture, dance forms and the natural beauty of Northeast India.
+        </p>
+
+        <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQbV7FrCtxMi-eBuJkxX3Hs8bDUY3jDt44BfANLEoXLOPS3WiNNi0-K313Nf8o1sY26VqmyUVq2yBzF/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="1280" height="749" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true""></iframe>
+      </div>
+
+      <div class="glass lecture-card">
+        <h3>Kashmir</h3>
+        <p>
+          Exploring Kashmiri traditions, handicrafts, cuisine, festivals and
+          the cultural significance of the Himalayan region.
+        </p>
+
+        <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vR6d5MaezkbxGYf0aMbUofXVJqqmiUR6GhHUeS_y6nvvdGrN64qZfswoZ92KPN-XvxOnSE2Pld1ramG/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="1920" height="1109" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true""></iframe>
+      </div>
+
+      <div class="glass lecture-card">
+        <h3>Leh & Ladakh</h3>
+        <p>
+          Learning about Buddhist traditions, mountain life, monasteries and
+          the cold desert ecosystem of Ladakh.
+        </p>
+
+        <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vSwP2AoSzJ6RJh3pOugTf-r2KJ7PUPvKcSbUkcKgSqu-e6gdQbfnpdT2SpInqyzFFTx9hVDsq15vsUu/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="1123" height="823" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true""></iframe>
+      </div>
+
+      <div class="glass lecture-card">
+        <h3>Rajasthan</h3>
+        <p>
+          Discovering royal heritage, desert culture, architecture, folk music
+          and colorful festivals of Rajasthan.
+        </p>
+
+        <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQeqhg0dqpcBD6cbICMJNTnlCaTn7s-I-X355TeoLedAGn5VmMgsBa20G3IVteNhmN9_LF53X-GBJ2N/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="1920" height="1109" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true""></iframe>
+      </div>
+
+      <div class="glass lecture-card">
+        <h3>Kerala</h3>
+        <p>
+          Understanding Kerala’s backwaters, traditions, Kathakali, Ayurveda
+          and the celebration of Onam festival.
+        </p>
+
+        <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vTmjS0Fl_Cxrv6zKGVRumtaC-Vm2zdkzl7oL8T_IM5tKrODfOU3_DU8Gxk04zx1OARit8YsmlGW16cn/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true""></iframe>
+      </div>
+
+      <div class="glass lecture-card">
+        <h3>Uttarakhand (Kumaon)</h3>
+        <p>
+          Learning about Kumaoni traditions, mountain culture, folk music,
+          local festivals and biodiversity of Uttarakhand.
+        </p>
+
+        <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vSAAWMgQG53jG2pROkyFOLvnfxcEnTFvwzUgL2VdTS9uR8rmmYCCVUTIl9uCow2JtQvQIoqIMnU-MrW/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="1280" height="749" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true""></iframe>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SECTION 4 -->
+
+  <section id="scientist">
+
+    <div class="section-title">
+      <h2>Guest Lecture by Dr. Sanjeev Yadav</h2>
+
+      <p>
+        Senior Scientist at CDRI-CSIR sharing insights about science,
+        sustainability and the future of our planet.
+      </p>
+    </div>
+
+    <div class="glass">
+
+      <p style="line-height:2;color:#d1d5db;">
+
+        Dr. Sanjeev Yadav introduced students to the importance of scientific
+        thinking, sustainability and responsible use of natural resources. The
+        lecture highlighted the concept of the 1.5°C climate clock and how
+        global warming is affecting ecosystems and human life.
+
+        <br><br>
+
+        Students also learnt about the role of curiosity, experimentation and
+        dedication in becoming scientists. The lecture inspired students to
+        contribute towards innovation, environmental awareness and scientific
+        progress for a sustainable future.
+
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- SECTION 5 -->
+
+  <section id="fieldtrip">
+
+    <div class="section-title">
+      <h2>Field Trip to Birbal Sahni Institute</h2>
+
+      <p>
+        Exploring palaeosciences, fossils and Earth’s ancient history through
+        scientific observation and inquiry.
+      </p>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="glass">
+        <h3 style="margin-bottom:15px;color:#60a5fa;">Palaeosciences & Fossils</h3>
+
+        <p style="line-height:1.9;color:#d1d5db;">
+          Students learnt how fossils preserve evidence of ancient organisms and
+          help scientists understand Earth’s biological history. Different types
+          of fossils including body fossils, trace fossils and carbon films were
+          introduced during the visit.
+        </p>
+      </div>
+
+      <div class="glass">
+        <h3 style="margin-bottom:15px;color:#60a5fa;">Carbon Dating & Pangea</h3>
+
+        <p style="line-height:1.9;color:#d1d5db;">
+          The field trip also covered carbon dating techniques used to determine
+          the age of fossils and rocks. Students explored the theory of Pangea,
+          Panthalassa and continental drift which explained how continents once
+          existed as a supercontinent.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SECTION 6 -->
+
+  <section id="gallery">
+
+    <div class="section-title">
+      <h2>Student Inquiry & Working Gallery</h2>
+
+      <p>
+        Moments captured during collaboration, research, teamwork,
+        experimentation and presentation preparation.
+      </p>
+    </div>
+
+    <div class="gallery">
+
+      <!-- IMAGES -->
+
+      <img src="assembly.jpeg" alt="">
+      <img src="lecture.jpeg" alt="">
+      <img src="teamwork_1.jpeg" alt="">
+      <img src="teamwork_2.jpeg" alt="">
+
+      <!-- VIDEOS -->
+
+      <video controls>
+        <source src="presentation .mp4" type="video/mp4">
+      </video>
+
+      <video controls>
+        <source src="inquiry_session.mp4" type="video/mp4">
+      </video>
+
+    </div>
+
+  </section>
+
+  <!-- SECTION 7 -->
+
+  <section id="thanks">
+
+    <div class="section-title">
+      <h2>Thank You</h2>
+
+      <p>
+        Gratitude to every student, teacher, parent and guest speaker who
+        contributed towards making this PBL journey meaningful and inspiring.
+      </p>
+    </div>
+
+    <div class="glass" style="text-align:center;">
+
+      <p style="line-height:2;color:#d1d5db;">
+        This project would not have been possible without the collective
+        efforts, creativity and dedication of our mentors, parents and fellow
+        students. Through collaboration and inquiry, we explored the beauty of
+        India’s geographical diversity and developed valuable lifelong skills.
+      </p>
+
+      <div class="quote">
+        “Learning is not attained by chance, it must be sought for with ardor and diligence.”
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 PBL Exhibit | Geographical Diversity of India
+  </footer>
+
+  <script>
+
+    // FADE ANIMATION
+
+    const sections = document.querySelectorAll("section");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = "translateY(0px)";
+        }
+      });
+    },{
+      threshold:0.15
+    });
+
+    sections.forEach(section => {
+      section.style.opacity = 0;
+      section.style.transform = "translateY(40px)";
+      section.style.transition = "all 1s ease";
+      observer.observe(section);
+    });
+
+  </script>
+
+</body>
+</html>
